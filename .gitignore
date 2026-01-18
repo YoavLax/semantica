@@ -1,0 +1,30 @@
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+
+# Testing
+coverage
+
+# Production
+out/
+dist/
+build/
+
+# Misc
+.DS_Store
+.env
+.npmrc
+.vscode-test
+
+# VS Code
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/settings.json
+!.vscode/tasks.json
+*.vsix
+.history/
+
+# Memory Bank
+memory-bank/

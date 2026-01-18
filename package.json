@@ -1,0 +1,90 @@
+{
+	"name": "semantica",
+	"displayName": "Semantica",
+	"description": "AI-Powered Natural Language Linter using GitHub Copilot",
+	"author": "Yoav Lax",
+	"publisher": "YoavLax",
+	"license": "MIT",
+	"version": "1.0.1",
+	"icon": "images/semantica-logo.png",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/YoavLax/semantica.git"
+	},
+	"engines": {
+		"vscode": "^1.90.0"
+	},
+	"categories": [
+		"Linters",
+		"AI"
+	],
+	"activationEvents": [
+		"onLanguage:typescript",
+		"onLanguage:javascript",
+		"onLanguage:python",
+		"onLanguage:java",
+		"onLanguage:csharp",
+		"onLanguage:go",
+		"onLanguage:rust",
+		"onLanguage:c",
+		"onLanguage:cpp"
+	],
+	"main": "./client/out/src/extension",
+	"contributes": {
+		"configuration": {
+			"type": "object",
+			"title": "Semantica",
+			"properties": {
+				"semantica.maxNumberOfProblems": {
+					"scope": "resource",
+					"type": "number",
+					"default": 100,
+					"description": "Controls the maximum number of problems produced by the server."
+				},
+				"semantica.trace.server": {
+					"scope": "window",
+					"type": "string",
+					"enum": [
+						"off",
+						"messages",
+						"verbose"
+					],
+					"default": "off",
+					"description": "Traces the communication between VS Code and the language server."
+				},
+				"semantica.rules": {
+					"scope": "resource",
+					"type": "array",
+					"items": {
+						"type": "string"
+					},
+					"default": [
+						"Use semantic variable names",
+						"Don't use console.log",
+						"Handle all promises"
+					],
+					"description": "Global natural language rules for Semantica linter."
+				}
+			}
+		}
+	},
+	"scripts": {
+		"install:all": "npm install && cd client && npm install && cd ../server && npm install",
+		"compile": "tsc -b",
+		"watch": "tsc -b -w",
+		"lint": "eslint ./client/src ./server/src --ext .ts,.tsx",
+		"postinstall": "cd client && npm install && cd ../server && npm install",
+		"test": "sh ./scripts/e2e.sh",
+		"vscode:prepublish": "npm run compile"
+	},
+	"dependencies": {
+		"vscode-languageclient": "^9.0.1"
+	},
+	"devDependencies": {
+		"@types/node": "^18.0.0",
+		"@typescript-eslint/eslint-plugin": "^7.0.0",
+		"@typescript-eslint/parser": "^7.0.0",
+		"eslint": "^8.57.0",
+		"typescript": "^5.3.0"
+	}
+}

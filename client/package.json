@@ -1,0 +1,73 @@
+{
+	"name": "semantica-client",
+	"displayName": "Semantica",
+	"description": "AI-Powered Natural Language Linter using GitHub Copilot",
+	"author": "Yoav Lax",
+	"license": "MIT",
+	"version": "1.0.0",
+	"publisher": "copilot-demo",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/YoavLax/semantica.git"
+	},
+	"engines": {
+		"vscode": "^1.90.0"
+	},
+	"activationEvents": [
+		"onLanguage:typescript",
+		"onLanguage:javascript",
+		"onLanguage:python",
+		"onLanguage:java",
+		"onLanguage:csharp",
+		"onLanguage:go",
+		"onLanguage:rust",
+		"onLanguage:c",
+		"onLanguage:cpp"
+	],
+	"main": "./out/src/extension",
+	"contributes": {
+		"configuration": {
+			"type": "object",
+			"title": "Semantica",
+			"properties": {
+				"semantica.maxNumberOfProblems": {
+					"scope": "resource",
+					"type": "number",
+					"default": 100,
+					"description": "Controls the maximum number of problems produced by the server."
+				},
+				"semantica.trace.server": {
+					"scope": "window",
+					"type": "string",
+					"enum": [
+						"off",
+						"messages",
+						"verbose"
+					],
+					"default": "off",
+					"description": "Traces the communication between VS Code and the language server."
+				},
+				"semantica.rules": {
+					"scope": "resource",
+					"type": "array",
+					"items": {
+						"type": "string"
+					},
+					"default": [
+						"Use semantic variable names",
+						"Don't use console.log",
+						"Handle all promises"
+					],
+					"description": "Global natural language rules for Semantica linter."
+				}
+			}
+		}
+	},
+	"dependencies": {
+		"vscode-languageclient": "^9.0.1"
+	},
+	"devDependencies": {
+		"@types/node": "^18.0.0",
+		"@types/vscode": "^1.108.1"
+	}
+}
